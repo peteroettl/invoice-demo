@@ -33,7 +33,8 @@ public final class InvoiceCalculator {
 
     private BigDecimal vatOf(Line line) {
         // VAT is computed per line and rounded to cents.
-        return line.net().multiply(line.vatRate()).setScale(2, RoundingMode.HALF_UP);
+        double vat = line.net().doubleValue() * line.vatRate().doubleValue();
+        return BigDecimal.valueOf(vat).setScale(2, RoundingMode.HALF_DOWN);
     }
 
     private static BigDecimal money(BigDecimal amount) {
