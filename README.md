@@ -6,3 +6,4 @@ AI-agent sandbox. One test fails on purpose.
 ```bash
 mvn test
 ```
+// probe
